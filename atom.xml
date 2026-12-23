@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <author>
+    <name>Totorocat</name>
+  </author>
+  <generator uri="https://hexo.io/">Hexo</generator>
+  <id>https://tcp.ac.cn/</id>
+  <link href="https://tcp.ac.cn/" rel="alternate"/>
+  <link href="https://tcp.ac.cn/atom.xml" rel="self"/>
+  <rights>All rights reserved 2026, Totorocat</rights>
+  <subtitle>面向猫科动物的可靠传输节点</subtitle>
+  <title>TotoroCat Protocol</title>
+  <updated>2026-12-23T12:26:00.601Z</updated>
+  <entry>
+    <author>
+      <name>Totorocat</name>
+    </author>
+    <category term="站点公告" scheme="https://tcp.ac.cn/categories/%E7%AB%99%E7%82%B9%E5%85%AC%E5%91%8A/"/>
+    <category term="Hexo" scheme="https://tcp.ac.cn/tags/Hexo/"/>
+    <category term="建站记录" scheme="https://tcp.ac.cn/tags/%E5%BB%BA%E7%AB%99%E8%AE%B0%E5%BD%95/"/>
+    <content>
+      <![CDATA[<p>欢迎来到 <strong>TotoroCat Protocol</strong>（<code>tcp.ac.cn</code>）！</p><p>本站现已使用全新复古主题 <strong>TotoroCat Protocol</strong> 完成重构，并接入 GitHub Actions 自动化构建与部署流程。</p><span id="more"></span><h3 id="主题特性一览"><a href="#主题特性一览" class="headerlink" title="主题特性一览"></a>主题特性一览</h3><ul><li><strong>双模式切换</strong>：点击顶部导航栏右上角按钮，可在「月之亮面（2006 白天）」与「月之暗面（阴雨黑夜）」之间平滑切换。</li><li><strong>复古侧栏挂件</strong>：内置 WebAudio 八音盒、动态日志日历、分类索引、88×31 像素按钮墙与网环模块。</li><li><strong>自动部署流</strong>：源码托管在 <code>hexo-source</code> 分支，每次推送新文章或修改配置后，GitHub Actions 会自动生成静态站点并发布至 <code>main</code> 分支，同时保留自定义域名 <code>tcp.ac.cn</code>。</li></ul><h3 id="日常写作流程"><a href="#日常写作流程" class="headerlink" title="日常写作流程"></a>日常写作流程</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新建文章</span></span><br><span class="line">hexo new <span class="string">&quot;你的文章标题&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 本地预览</span></span><br><span class="line">hexo clean &amp;&amp; hexo g &amp;&amp; hexo s</span><br><span class="line"></span><br><span class="line"><span class="comment"># 提交并自动发布</span></span><br><span class="line">git add .</span><br><span class="line">git commit <span class="attr">-m</span> <span class="string">&quot;post: 添加新文章&quot;</span></span><br><span class="line">git push origin hexo-source</span><br></pre></td></tr></table></figure>]]>
+    </content>
+    <id>https://tcp.ac.cn/2026/12/23/welcome/</id>
+    <link href="https://tcp.ac.cn/2026/12/23/welcome/"/>
+    <published>2026-12-23T12:25:00.000Z</published>
+    <summary>
+      <![CDATA[<p>欢迎来到 <strong>TotoroCat Protocol</strong>（<code>tcp.ac.cn</code>）！</p>
+<p>本站现已使用全新复古主题 <strong>TotoroCat Protocol</strong> 完成重构，并接入 GitHub Actions 自动化构建与部署流程。</p>]]>
+    </summary>
+    <title>欢迎接入 TotoroCat Protocol</title>
+    <updated>2026-12-23T12:26:00.601Z</updated>
+  </entry>
+</feed>
