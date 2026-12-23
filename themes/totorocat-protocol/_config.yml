@@ -30,9 +30,14 @@ owner:
   avatar: /images/avatar.jpg
   bio: "Smooth Brain"
 
-# 侧栏 WebAudio 八音盒
+# 侧栏 WebAudio MIDI 音乐盒
 music_box:
   enable: true
+  tracks:
+    - name: "♪ 01. 风居住的街道.mid"
+      url: /midi/kaze-no-sumu-machi.mid
+    - name: "♪ 02. ありがとう… (1999).mid"
+      url: /midi/arigatou-1999.mid
 
 # 访客计数器（可选开启不蒜子）
 busuanzi:

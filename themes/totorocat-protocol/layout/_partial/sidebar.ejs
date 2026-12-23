@@ -20,14 +20,20 @@
 
   <!-- 侧栏音乐盒 -->
   <% if (theme.music_box && theme.music_box.enable) { %>
+  <%
+    var midiTracks = (theme.music_box.tracks && theme.music_box.tracks.length)
+      ? theme.music_box.tracks.map(function(tr){ return { name: tr.name, url: url_for(tr.url) }; })
+      : [];
+    var firstTrackName = midiTracks.length ? midiTracks[0].name : '♪ 01. 风居住的街道.mid';
+  %>
   <div class="widget-box">
     <div class="widget-title">
       <span>🎵 侧栏音乐盒</span>
-      <span style="font-size:10px;font-weight:normal;">WebAudio</span>
+      <span style="font-size:10px;font-weight:normal;">WebAudio MIDI</span>
     </div>
     <div class="widget-body">
       <div class="music-screen">
-        <span id="trackName">♪ 01. 夏末八音盒.mid</span>
+        <span id="trackName" title="<%= firstTrackName %>"><%= firstTrackName %></span>
         <div class="eq-bars" id="eqBars">
           <span></span><span></span><span></span><span></span>
         </div>
@@ -38,6 +44,7 @@
       </div>
     </div>
   </div>
+  <script id="hexo-midi-tracks" type="application/json"><%- JSON.stringify(midiTracks) %></script>
   <% } %>
 
   <!-- 日志日历 -->
