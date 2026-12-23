@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<%- partial('_partial/head') %>
+<body data-theme="2006">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('totorocat_theme');
+        if (t === '2006' || t === 'neocities') {
+          document.body.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <div class="page-stage">
+    <div class="site-wrapper">
+      <%- partial('_partial/header') %>
+      <div class="layout-columns">
+        <main class="main-content">
+          <%- body %>
+        </main>
+        <%- partial('_partial/sidebar') %>
+      </div>
+      <%- partial('_partial/footer') %>
+    </div>
+  </div>
+
+  <div class="retro-toast" id="retroToast" role="status" aria-live="polite"></div>
+
+  <% if (theme.busuanzi && theme.busuanzi.enable) { %>
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <% } %>
+  <script src="<%- url_for('/js/retro.js') %>"></script>
+</body>
+</html>

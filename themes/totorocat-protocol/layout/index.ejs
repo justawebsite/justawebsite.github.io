@@ -1,0 +1,42 @@
+<div class="section-heading">
+  <span>📝 最新日志</span>
+  <span class="heading-sub">第 <%= page.current %> 页 / 共 <%= page.total %> 页</span>
+</div>
+
+<% page.posts.each(function(post){ %>
+  <%
+    var isRecent = (Date.now() - post.date.valueOf()) < 7 * 24 * 3600 * 1000;
+  %>
+  <article class="post-entry">
+    <h2 class="post-title">
+      <a href="<%- url_for(post.path) %>"><%= post.title || '(无标题)' %></a>
+      <% if (isRecent) { %><span class="new-badge">NEW</span><% } %>
+    </h2>
+    <div class="post-meta">
+      <span>📅 <%= date(post.date, 'YYYY-MM-DD') %></span>
+      <% if (post.categories && post.categories.length) { %>
+        <span>📂 分类：<% post.categories.each(function(c, i){ %><a href="<%- url_for(c.path) %>"><%= c.name %></a><%= i < post.categories.length - 1 ? ' / ' : '' %><% }); %></span>
+      <% } %>
+      <% if (post.tags && post.tags.length) { %>
+        <span>🏷️ <% post.tags.each(function(t, i){ %><a href="<%- url_for(t.path) %>"><%= t.name %></a><%= i < post.tags.length - 1 ? ' / ' : '' %><% }); %></span>
+      <% } %>
+    </div>
+    <div class="post-excerpt">
+      <% if (post.excerpt) { %>
+        <%- post.excerpt %>
+      <% } else { %>
+        <p><%- strip_html(post.content).substring(0, 180) %>...</p>
+      <% } %>
+    </div>
+    <div class="post-footer-bar">
+      <span>固定链接：<%= url_for(post.path) %></span>
+      <a class="retro-btn" href="<%- url_for(post.path) %>">阅读全文 »</a>
+    </div>
+  </article>
+<% }); %>
+
+<% if (page.total > 1) { %>
+  <nav class="pagination" aria-label="分页导航">
+    <%- paginator({ prev_text: '« 上一页', next_text: '下一页 »' }) %>
+  </nav>
+<% } %>

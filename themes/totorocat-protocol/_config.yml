@@ -1,0 +1,94 @@
+# TotoroCat Protocol - 2006 × Neocities Retro Hexo Theme
+site_name: TotoroCat Protocol
+slogan: 面向猫科动物的可靠传输节点
+era_tag: "EST. 2006 // TCP/CAT"
+status_text: "正在折腾 Hexo 复古主题模板 · 窗外多云"
+
+# 顶部滚动公告（留空则隐藏）
+marquee: "★ 欢迎接入 TotoroCat Protocol（面向猫科动物的可靠传输节点）！右上角可切换「月之亮面 / 月之暗面」模式 · 鼠标悬停可暂停滚动 · 欢迎去留言板踩一踩~ ★"
+
+# 导航栏菜单
+menu:
+  首页日志: /
+  归档: /archives/
+  留言板: /guestbook/
+  "友链 & 88×31": /links/
+  旧物神龛: /shrine/
+
+# RSS 订阅地址（配合 hexo-generator-feed）
+rss: /atom.xml
+
+# Banner 图片（相对于 source/）
+banner_day: /images/banner-day.jpg
+banner_night: /images/banner-night.jpg
+
+# 站长档案卡片
+owner:
+  name: "阿电 (Denki)"
+  level: "Lv.06"
+  avatar: /images/avatar.jpg
+  bio: "在现代静态站里打捞零几年互联网余温。"
+
+# 侧栏 WebAudio 八音盒
+music_box:
+  enable: true
+
+# 访客计数器（可选开启不蒜子）
+busuanzi:
+  enable: true
+
+# 网环（Webring）配置
+webring:
+  enable: true
+  title: "✦ 中文复古小站网环 ✦"
+  prev_url: "#"
+  random_url: "#"
+  next_url: "#"
+
+# 侧栏 88x31 像素按钮墙（可替换为真实图片 URL，留空 img 则自动生成复古像素徽章）
+buttons_88x31:
+  - label: "HEXO"
+    sub: "STATIC"
+    bg: "#1c4e80"
+    fg: "#ffffff"
+    accent: "#00c4ff"
+    url: "https://hexo.io/"
+    title: "Hexo 静态博客驱动"
+  - label: "NEOCITIES"
+    sub: "INSPIRED"
+    bg: "#2b193d"
+    fg: "#ffdd57"
+    accent: "#ff66c4"
+    url: "https://neocities.org/"
+    title: "致敬 Neocities 独立网"
+  - label: "NO AI"
+    sub: "SLOP"
+    bg: "#222222"
+    fg: "#7fff00"
+    accent: "#ff4444"
+    url: "/"
+    title: "纯手工打理的个人小站"
+  - label: "CRT 1024"
+    sub: "×768 OK"
+    bg: "#005f5f"
+    fg: "#ffffff"
+    accent: "#99ffff"
+    url: "/"
+    title: "怀念 1024×768 纯平显示器"
+  - label: "RSS"
+    sub: "SUBSCRIBE"
+    bg: "#d94e00"
+    fg: "#ffffff"
+    accent: "#ffd080"
+    url: "/atom.xml"
+    title: "支持 RSS 2.0 订阅"
+  - label: "WEBRING"
+    sub: "MEMBER"
+    bg: "#3b2f63"
+    fg: "#e0e7ff"
+    accent: "#a78bfa"
+    url: "/links/"
+    title: "中文复古小站网环成员"
+
+# 页脚版权起始年份
+since: 2006

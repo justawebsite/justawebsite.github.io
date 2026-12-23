@@ -1,0 +1,26 @@
+<div class="section-heading">
+  <span>🗂️ 日志归档</span>
+  <span class="heading-sub">共 <%= site.posts.length %> 篇</span>
+</div>
+
+<% var lastYear = null; %>
+<% page.posts.each(function(post){ %>
+  <% var year = date(post.date, 'YYYY'); %>
+  <% if (lastYear !== year) { %>
+    <% if (lastYear !== null) { %></ul><% } %>
+    <div class="archive-year"><%= year %> 年</div>
+    <ul class="archive-list">
+    <% lastYear = year; %>
+  <% } %>
+  <li>
+    <span class="archive-date">[<%= date(post.date, 'YYYY-MM-DD') %>]</span>
+    <a href="<%- url_for(post.path) %>"><%= post.title || '(无标题)' %></a>
+  </li>
+<% }); %>
+<% if (lastYear !== null) { %></ul><% } %>
+
+<% if (page.total > 1) { %>
+  <nav class="pagination">
+    <%- paginator({ prev_text: '« 上一页', next_text: '下一页 »' }) %>
+  </nav>
+<% } %>

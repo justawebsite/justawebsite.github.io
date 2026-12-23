@@ -1,0 +1,12 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <%
+    var pageTitle = page.title ? (page.title + ' | ' + (theme.site_name || config.title)) : ((theme.site_name || config.title) + ' // ' + (theme.slogan || config.subtitle || ''));
+  %>
+  <title><%= pageTitle %></title>
+  <% if (theme.rss) { %>
+    <link rel="alternate" href="<%- url_for(theme.rss) %>" title="<%= theme.site_name || config.title %>" type="application/atom+xml">
+  <% } %>
+  <link rel="stylesheet" href="<%- url_for('/css/retro.css') %>">
+</head>

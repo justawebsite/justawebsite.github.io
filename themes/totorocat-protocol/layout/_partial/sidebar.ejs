@@ -1,0 +1,140 @@
+<aside class="sidebar">
+  <!-- 站长档案 -->
+  <% if (theme.owner) { %>
+  <div class="widget-box">
+    <div class="widget-title">
+      <span>👤 站长档案</span>
+      <span><%= theme.owner.level || 'Lv.06' %></span>
+    </div>
+    <div class="widget-body">
+      <div class="profile-top">
+        <img class="profile-avatar" src="<%- url_for(theme.owner.avatar || '/images/avatar.jpg') %>" alt="<%= theme.owner.name %>">
+        <div>
+          <div class="profile-name"><%= theme.owner.name || config.author %></div>
+          <div class="profile-bio"><%= theme.owner.bio %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% } %>
+
+  <!-- 侧栏音乐盒 -->
+  <% if (theme.music_box && theme.music_box.enable) { %>
+  <div class="widget-box">
+    <div class="widget-title">
+      <span>🎵 侧栏音乐盒</span>
+      <span style="font-size:10px;font-weight:normal;">WebAudio</span>
+    </div>
+    <div class="widget-body">
+      <div class="music-screen">
+        <span id="trackName">♪ 01. 夏末八音盒.mid</span>
+        <div class="eq-bars" id="eqBars">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="music-controls">
+        <button type="button" class="retro-btn" id="playMusicBtn">▶ 播放</button>
+        <button type="button" class="retro-btn" id="nextTrackBtn">⏭ 切歌</button>
+      </div>
+    </div>
+  </div>
+  <% } %>
+
+  <!-- 日志日历 -->
+  <div class="widget-box">
+    <div class="widget-title">
+      <span id="calendarTitle">📅 日志日历</span>
+      <span style="font-size:10px;font-weight:normal;">点蓝字看文</span>
+    </div>
+    <div class="widget-body">
+      <table class="cal-table">
+        <thead>
+          <tr><th>日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th></tr>
+        </thead>
+        <tbody id="calendarBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 日志分类 -->
+  <div class="widget-box">
+    <div class="widget-title"><span>📂 日志分类</span></div>
+    <div class="widget-body">
+      <% if (site.categories && site.categories.length) { %>
+        <ul class="cat-list">
+          <% site.categories.sort('name').each(function(cat){ %>
+            <li>
+              <a class="cat-btn" href="<%- url_for(cat.path) %>">▸ <%= cat.name %></a>
+              <span class="cat-count">(<%= cat.length %>)</span>
+            </li>
+          <% }); %>
+        </ul>
+      <% } else { %>
+        <div style="color:var(--text-muted);">暂无分类</div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- 访客与网环 -->
+  <div class="widget-box">
+    <div class="widget-title"><span>📟 访客与网环</span></div>
+    <div class="widget-body">
+      <% if (theme.busuanzi && theme.busuanzi.enable) { %>
+        <div style="text-align:center;margin-bottom:10px;">
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:3px;">您是本站第几位访客：</div>
+          <div class="counter-digits" id="busuanzi_value_site_uv">000001</div>
+        </div>
+      <% } %>
+      <% if (theme.webring && theme.webring.enable) { %>
+        <div class="webring-box">
+          <div><strong><%= theme.webring.title %></strong></div>
+          <div class="webring-links">
+            <a href="<%- theme.webring.prev_url %>">← 上一站</a>
+            <a href="<%- theme.webring.random_url %>">随机串门</a>
+            <a href="<%- theme.webring.next_url %>">下一站 →</a>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- 88x31 像素按钮墙 -->
+  <% if (theme.buttons_88x31 && theme.buttons_88x31.length) { %>
+  <div class="widget-box">
+    <div class="widget-title"><span>🏷️ 88×31 按钮墙</span></div>
+    <div class="widget-body">
+      <div class="button-wall" id="sidebarButtonWall">
+        <% theme.buttons_88x31.forEach(function(btn){ %>
+          <a href="<%- btn.url || '/' %>" target="_blank" rel="noopener" title="<%= btn.title || btn.label %>">
+            <% if (btn.img) { %>
+              <img class="pixel-btn-88x31" src="<%- url_for(btn.img) %>" alt="<%= btn.label %>">
+            <% } else { %>
+              <img class="pixel-btn-88x31 js-pixel-btn"
+                   data-label="<%= btn.label %>"
+                   data-sub="<%= btn.sub || '' %>"
+                   data-bg="<%= btn.bg || '#1c4e80' %>"
+                   data-fg="<%= btn.fg || '#ffffff' %>"
+                   data-accent="<%= btn.accent || '#00c4ff' %>"
+                   alt="<%= btn.label %>">
+            <% } %>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+  <% } %>
+</aside>
+
+<%
+  var calPosts = [];
+  if (site.posts) {
+    site.posts.sort('date', -1).each(function(p){
+      calPosts.push({
+        date: date(p.date, 'YYYY-MM-DD'),
+        title: p.title,
+        url: url_for(p.path)
+      });
+    });
+  }
+%>
+<script id="hexo-posts-data" type="application/json"><%- JSON.stringify(calPosts) %></script>

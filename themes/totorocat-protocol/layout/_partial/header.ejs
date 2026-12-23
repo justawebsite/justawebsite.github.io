@@ -1,0 +1,47 @@
+<header class="site-banner">
+  <img class="banner-img banner-img-day" src="<%- url_for(theme.banner_day || '/images/banner-day.jpg') %>" alt="月之亮面 Banner">
+  <img class="banner-img banner-img-night" src="<%- url_for(theme.banner_night || '/images/banner-night.jpg') %>" alt="月之暗面 Banner">
+  <div class="banner-overlay">
+    <div>
+      <div class="site-title-row">
+        <h1 class="site-title">
+          <a href="<%- url_for('/') %>" class="site-title-link"><%= theme.site_name || config.title %></a>
+        </h1>
+        <% if (theme.era_tag) { %>
+          <span class="site-era-tag"><%= theme.era_tag %></span>
+        <% } %>
+      </div>
+      <p class="site-subtitle"><%= theme.slogan || config.subtitle %></p>
+    </div>
+    <% if (theme.status_text) { %>
+      <div class="banner-status-pill">
+        <span class="blink-dot"></span>
+        <span>当前状态：<%= theme.status_text %></span>
+      </div>
+    <% } %>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="主导航">
+  <div class="nav-tabs">
+    <% if (theme.menu) { %>
+      <% for (var label in theme.menu) { %>
+        <% var link = url_for(theme.menu[label]); %>
+        <% var isActive = (link === '/' && is_home()) || (link !== '/' && page.path && ('/' + page.path).indexOf(link) === 0); %>
+        <a class="nav-btn <%= isActive ? 'active' : '' %>" href="<%- link %>"><%= label %></a>
+      <% } %>
+    <% } %>
+  </div>
+  <div class="nav-actions">
+    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="切换月之亮面 / 月之暗面">☾ 月之暗面</button>
+    <% if (theme.rss) { %>
+      <a class="nav-rss-link" href="<%- url_for(theme.rss) %>" target="_blank" rel="noopener">RSS 2.0</a>
+    <% } %>
+  </div>
+</nav>
+
+<% if (theme.marquee) { %>
+  <div class="marquee-bar">
+    <div class="marquee-track"><%= theme.marquee %></div>
+  </div>
+<% } %>

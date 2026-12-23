@@ -1,0 +1,19 @@
+<div class="section-heading">
+  <span>📂 分类：<%= page.category %></span>
+  <a class="retro-btn" href="<%- url_for('/') %>">显示全部</a>
+</div>
+
+<ul class="archive-list">
+  <% page.posts.each(function(post){ %>
+    <li>
+      <span class="archive-date">[<%= date(post.date, 'YYYY-MM-DD') %>]</span>
+      <a href="<%- url_for(post.path) %>"><%= post.title || '(无标题)' %></a>
+    </li>
+  <% }); %>
+</ul>
+
+<% if (page.total > 1) { %>
+  <nav class="pagination">
+    <%- paginator({ prev_text: '« 上一页', next_text: '下一页 »' }) %>
+  </nav>
+<% } %>

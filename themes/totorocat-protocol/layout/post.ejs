@@ -1,0 +1,35 @@
+<div style="margin-bottom:12px;">
+  <a class="retro-btn" href="<%- url_for('/') %>">← 返回日志列表</a>
+</div>
+
+<article class="single-post">
+  <h2 class="post-title" style="font-size:18px;"><%= page.title %></h2>
+  <div class="post-meta">
+    <span>📅 发表于 <%= date(page.date, 'YYYY-MM-DD HH:mm') %></span>
+    <% if (page.categories && page.categories.length) { %>
+      <span>📂 分类：<% page.categories.each(function(c, i){ %><a href="<%- url_for(c.path) %>"><%= c.name %></a><%= i < page.categories.length - 1 ? ' / ' : '' %><% }); %></span>
+    <% } %>
+    <% if (page.tags && page.tags.length) { %>
+      <span>🏷️ 标签：<% page.tags.each(function(t, i){ %><a href="<%- url_for(t.path) %>"><%= t.name %></a><%= i < page.tags.length - 1 ? '、' : '' %><% }); %></span>
+    <% } %>
+  </div>
+  <div class="post-full-body">
+    <%- page.content %>
+  </div>
+</article>
+
+<nav class="post-prev-next">
+  <div>
+    <% if (page.prev) { %>
+      上一篇：<a href="<%- url_for(page.prev.path) %>"><%= page.prev.title %></a>
+    <% } %>
+  </div>
+  <div>
+    <% if (page.next) { %>
+      下一篇：<a href="<%- url_for(page.next.path) %>"><%= page.next.title %></a>
+    <% } %>
+  </div>
+</nav>
+
+<!-- 评论区挂载点：可在此处引入 Waline / Twikoo / Giscus -->
+<div class="comments-box" id="comments"></div>
