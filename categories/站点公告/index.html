@@ -43,7 +43,7 @@
     
       <div class="banner-status-pill">
         <span class="blink-dot"></span>
-        <span>当前状态：正在折腾 Hexo 复古主题模板 · 窗外多云</span>
+        <span>当前状态：<span id="visitorWeatherText" data-weather="1" data-fallback="信号稳定 · 欢迎来访">正在获取所在地天气...</span></span>
       </div>
     
   </div>
@@ -183,28 +183,23 @@
     </div>
   </div>
 
-  <!-- 访客与网环 -->
+  <!-- 访客统计 -->
+  
+  
+  
   <div class="widget-box">
-    <div class="widget-title"><span>📟 访客与网环</span></div>
+    <div class="widget-title"><span>📟 访客统计</span></div>
     <div class="widget-body">
       
-        <div style="text-align:center;margin-bottom:10px;">
+        <div style="text-align:center;">
           <div style="font-size:11px;color:var(--text-muted);margin-bottom:3px;">您是本站第几位访客：</div>
           <div class="counter-digits" id="busuanzi_value_site_uv">000001</div>
         </div>
       
       
-        <div class="webring-box">
-          <div><strong>✦ 中文复古小站网环 ✦</strong></div>
-          <div class="webring-links">
-            <a href="#">← 上一站</a>
-            <a href="#">随机串门</a>
-            <a href="#">下一站 →</a>
-          </div>
-        </div>
-      
     </div>
   </div>
+  
 
   <!-- 88x31 像素按钮墙 -->
   
@@ -237,30 +232,6 @@
             
           </a>
         
-          <a href="/" target="_blank" rel="noopener" title="纯手工打理的个人小站">
-            
-              <img class="pixel-btn-88x31 js-pixel-btn"
-                   data-label="NO AI"
-                   data-sub="SLOP"
-                   data-bg="#222222"
-                   data-fg="#7fff00"
-                   data-accent="#ff4444"
-                   alt="NO AI">
-            
-          </a>
-        
-          <a href="/" target="_blank" rel="noopener" title="怀念 1024×768 纯平显示器">
-            
-              <img class="pixel-btn-88x31 js-pixel-btn"
-                   data-label="CRT 1024"
-                   data-sub="×768 OK"
-                   data-bg="#005f5f"
-                   data-fg="#ffffff"
-                   data-accent="#99ffff"
-                   alt="CRT 1024">
-            
-          </a>
-        
           <a href="/atom.xml" target="_blank" rel="noopener" title="支持 RSS 2.0 订阅">
             
               <img class="pixel-btn-88x31 js-pixel-btn"
@@ -273,7 +244,7 @@
             
           </a>
         
-          <a href="/links/" target="_blank" rel="noopener" title="中文复古小站网环成员">
+          <a href="/links/" target="_blank" rel="noopener" title="友情链接与像素按钮">
             
               <img class="pixel-btn-88x31 js-pixel-btn"
                    data-label="WEBRING"

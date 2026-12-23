@@ -26,6 +26,13 @@
       document.body.setAttribute("data-theme", next);
       syncThemeBtn();
       try { localStorage.setItem("totorocat_theme", next); } catch (e) {}
+      var giscusFrame = document.querySelector("iframe.giscus-frame");
+      if (giscusFrame && giscusFrame.contentWindow) {
+        giscusFrame.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: next === "neocities" ? "dark_dimmed" : "light" } } },
+          "https://giscus.app"
+        );
+      }
       showToast(next === "neocities" ? "已切换至「月之暗面」（阴雨黑夜模式）" : "已切换至「月之亮面」（2006 白天模式）");
     });
   }
@@ -153,5 +160,124 @@
       trackEl.textContent = tracks[tIdx].name;
       if (playing) loop();
     });
+  }
+
+  /* 5. 访客所在地实时天气状态栏 */
+  var weatherEl = document.getElementById("visitorWeatherText");
+  if (weatherEl && weatherEl.getAttribute("data-weather") === "1") {
+    var WEATHER_CACHE_KEY = "totorocat_visitor_weather_v1";
+    var WEATHER_TTL_MS = 15 * 60 * 1000;
+    var fallbackText = weatherEl.getAttribute("data-fallback") || "信号稳定 · 欢迎来访";
+
+    function fetchJsonTimeout(url, ms) {
+      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 6000) : null;
+      return fetch(url, ctrl ? { signal: ctrl.signal } : {})
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .finally(function () {
+          if (tid) clearTimeout(tid);
+        });
+    }
+
+    function describeWmoCode(code, isDay) {
+      if (code === 0) return isDay === 0 ? "🌙 晴夜" : "☀️ 晴";
+      if (code === 1) return isDay === 0 ? "🌙 少云" : "🌤️ 大部晴朗";
+      if (code === 2) return "⛅ 多云";
+      if (code === 3) return "☁️ 阴";
+      if (code === 45 || code === 48) return "🌫️ 有雾";
+      if (code === 51 || code === 53 || code === 55) return "🌦️ 毛毛雨";
+      if (code === 56 || code === 57) return "🌧️ 冻毛毛雨";
+      if (code === 61) return "🌧️ 小雨";
+      if (code === 63) return "🌧️ 中雨";
+      if (code === 65) return "🌧️ 大雨";
+      if (code === 66 || code === 67) return "🌧️ 冻雨";
+      if (code === 71) return "🌨️ 小雪";
+      if (code === 73) return "🌨️ 中雪";
+      if (code === 75) return "❄️ 大雪";
+      if (code === 77) return "🌨️ 雪粒";
+      if (code === 80 || code === 81 || code === 82) return "🌦️ 阵雨";
+      if (code === 85 || code === 86) return "🌨️ 阵雪";
+      if (code === 95) return "⛈️ 雷暴";
+      if (code === 96 || code === 99) return "⛈️ 雷暴伴冰雹";
+      return "🌤️ 多云";
+    }
+
+    function saveAndRenderWeather(text) {
+      weatherEl.textContent = text;
+      try {
+        sessionStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ text: text, ts: Date.now() }));
+      } catch (e) {}
+    }
+
+    var usedCache = false;
+    try {
+      var cachedRaw = sessionStorage.getItem(WEATHER_CACHE_KEY);
+      if (cachedRaw) {
+        var cached = JSON.parse(cachedRaw);
+        if (cached && cached.text && (Date.now() - cached.ts) < WEATHER_TTL_MS) {
+          weatherEl.textContent = cached.text;
+          usedCache = true;
+        }
+      }
+    } catch (e) {}
+
+    if (!usedCache && typeof fetch === "function") {
+      function getGeo() {
+        return fetchJsonTimeout("https://ipwho.is/?lang=zh-CN", 5500)
+          .then(function (d) {
+            if (!d || d.success === false || typeof d.latitude !== "number") throw new Error("ipwho invalid");
+            return {
+              city: d.city || d.region || d.country || "所在地",
+              lat: d.latitude,
+              lon: d.longitude
+            };
+          })
+          .catch(function () {
+            return fetchJsonTimeout("https://get.geojs.io/v1/ip/geo.json", 5500)
+              .then(function (d) {
+                var lat = parseFloat(d.latitude);
+                var lon = parseFloat(d.longitude);
+                if (isNaN(lat) || isNaN(lon)) throw new Error("geojs invalid");
+                return {
+                  city: d.city || d.region || d.country || "所在地",
+                  lat: lat,
+                  lon: lon
+                };
+              });
+          });
+      }
+
+      getGeo()
+        .then(function (geo) {
+          var omUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(geo.lat)
+            + "&longitude=" + encodeURIComponent(geo.lon)
+            + "&current=temperature_2m,weather_code,is_day&timezone=auto";
+          return fetchJsonTimeout(omUrl, 6000).then(function (w) {
+            if (!w || !w.current) throw new Error("open-meteo invalid");
+            var temp = Math.round(w.current.temperature_2m);
+            var desc = describeWmoCode(w.current.weather_code, w.current.is_day);
+            saveAndRenderWeather(geo.city + " · " + desc + " " + temp + "°C");
+          });
+        })
+        .catch(function () {
+          return fetchJsonTimeout("https://wttr.in/?format=j1&lang=zh-cn", 6000)
+            .then(function (d) {
+              var cur = d && d.current_condition && d.current_condition[0];
+              var area = d && d.nearest_area && d.nearest_area[0];
+              if (!cur) throw new Error("wttr invalid");
+              var city = (area && area.areaName && area.areaName[0] && area.areaName[0].value) || "所在地";
+              var desc = (cur.lang_zh && cur.lang_zh[0] && cur.lang_zh[0].value)
+                || (cur.weatherDesc && cur.weatherDesc[0] && cur.weatherDesc[0].value)
+                || "多云";
+              saveAndRenderWeather(city + " · " + desc + " " + cur.temp_C + "°C");
+            });
+        })
+        .catch(function () {
+          weatherEl.textContent = fallbackText;
+        });
+    }
   }
 })();
