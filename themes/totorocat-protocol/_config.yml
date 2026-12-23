@@ -25,10 +25,10 @@ banner_night: /images/banner-night.jpg
 
 # 站长档案卡片
 owner:
-  name: "阿电 (Denki)"
+  name: "Totorocat"
   level: "Lv.06"
   avatar: /images/avatar.jpg
-  bio: "在现代静态站里打捞零几年互联网余温。"
+  bio: "Smooth Brain"
 
 # 侧栏 WebAudio 八音盒
 music_box:

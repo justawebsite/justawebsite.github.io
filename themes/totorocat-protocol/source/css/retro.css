@@ -586,7 +586,6 @@ body[data-theme="neocities"] .site-banner img.banner-img-night {
   padding: 2px;
   background: #ffffff;
   object-fit: cover;
-  image-rendering: pixelated;
   flex-shrink: 0;
 }
 
