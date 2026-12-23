@@ -13,10 +13,10 @@
       </div>
       <p class="site-subtitle"><%= theme.slogan || config.subtitle %></p>
     </div>
-    <% if (theme.status_text) { %>
+    <% if (theme.status_weather || theme.status_text) { %>
       <div class="banner-status-pill">
         <span class="blink-dot"></span>
-        <span>当前状态：<%= theme.status_text %></span>
+        <span>当前状态：<span id="visitorWeatherText" data-weather="<%= theme.status_weather ? '1' : '0' %>" data-fallback="<%= theme.status_text || '信号稳定 · 欢迎来访' %>"><%= theme.status_weather ? '正在获取所在地天气...' : theme.status_text %></span></span>
       </div>
     <% } %>
   </div>

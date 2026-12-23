@@ -4,3 +4,6 @@
 <div class="post-full-body">
   <%- page.content %>
 </div>
+<% if (page.comments === true) { %>
+  <%- partial('_partial/giscus') %>
+<% } %>

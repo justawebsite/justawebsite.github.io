@@ -1,0 +1,36 @@
+<% if (theme.giscus && theme.giscus.enable) { %>
+<section class="comments-box" id="comments" aria-label="评论区">
+  <div class="section-heading comments-heading">
+    <span><%= page.layout === 'page' ? '💬 访客留言（GitHub 登录）' : '💬 文章评论（GitHub 登录）' %></span>
+    <span class="heading-sub">Powered by Giscus</span>
+  </div>
+  <div class="giscus-container" id="giscusContainer"></div>
+  <script>
+    (function () {
+      var container = document.getElementById('giscusContainer');
+      if (!container) return;
+      var curTheme = document.body.getAttribute('data-theme');
+      var giscusTheme = curTheme === 'neocities'
+        ? '<%= theme.giscus.theme_dark || "dark_dimmed" %>'
+        : '<%= theme.giscus.theme_light || "light" %>';
+      var s = document.createElement('script');
+      s.src = 'https://giscus.app/client.js';
+      s.setAttribute('data-repo', '<%= theme.giscus.repo %>');
+      s.setAttribute('data-repo-id', '<%= theme.giscus.repo_id %>');
+      s.setAttribute('data-category', '<%= theme.giscus.category %>');
+      s.setAttribute('data-category-id', '<%= theme.giscus.category_id %>');
+      s.setAttribute('data-mapping', '<%= theme.giscus.mapping || "pathname" %>');
+      s.setAttribute('data-strict', '<%= theme.giscus.strict || "0" %>');
+      s.setAttribute('data-reactions-enabled', '<%= theme.giscus.reactions_enabled || "1" %>');
+      s.setAttribute('data-emit-metadata', '<%= theme.giscus.emit_metadata || "0" %>');
+      s.setAttribute('data-input-position', '<%= theme.giscus.input_position || "top" %>');
+      s.setAttribute('data-theme', giscusTheme);
+      s.setAttribute('data-lang', '<%= theme.giscus.lang || "zh-CN" %>');
+      s.setAttribute('data-loading', 'lazy');
+      s.crossOrigin = 'anonymous';
+      s.async = true;
+      container.appendChild(s);
+    })();
+  </script>
+</section>
+<% } %>

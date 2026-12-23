@@ -75,17 +75,20 @@
     </div>
   </div>
 
-  <!-- 访客与网环 -->
+  <!-- 访客统计 -->
+  <% var showBusuanzi = theme.busuanzi && theme.busuanzi.enable; %>
+  <% var showWebring = theme.webring && theme.webring.enable; %>
+  <% if (showBusuanzi || showWebring) { %>
   <div class="widget-box">
-    <div class="widget-title"><span>📟 访客与网环</span></div>
+    <div class="widget-title"><span><%= showWebring ? '📟 访客与网环' : '📟 访客统计' %></span></div>
     <div class="widget-body">
-      <% if (theme.busuanzi && theme.busuanzi.enable) { %>
-        <div style="text-align:center;margin-bottom:10px;">
+      <% if (showBusuanzi) { %>
+        <div style="text-align:center;<%= showWebring ? 'margin-bottom:10px;' : '' %>">
           <div style="font-size:11px;color:var(--text-muted);margin-bottom:3px;">您是本站第几位访客：</div>
           <div class="counter-digits" id="busuanzi_value_site_uv">000001</div>
         </div>
       <% } %>
-      <% if (theme.webring && theme.webring.enable) { %>
+      <% if (showWebring) { %>
         <div class="webring-box">
           <div><strong><%= theme.webring.title %></strong></div>
           <div class="webring-links">
@@ -97,6 +100,7 @@
       <% } %>
     </div>
   </div>
+  <% } %>
 
   <!-- 88x31 像素按钮墙 -->
   <% if (theme.buttons_88x31 && theme.buttons_88x31.length) { %>

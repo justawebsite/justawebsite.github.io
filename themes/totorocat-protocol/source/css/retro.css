@@ -806,6 +806,21 @@ body[data-theme="neocities"] .site-banner img.banner-img-night {
   transform: translateY(0);
 }
 
+/* Comments (Giscus) */
+.comments-box {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px dotted var(--divider-color);
+}
+
+.comments-heading {
+  margin-bottom: 14px;
+}
+
+.giscus-container {
+  min-height: 120px;
+}
+
 @media (max-width: 760px) {
   .layout-columns { flex-direction: column; }
   .main-content { border-right: none; border-bottom: 1px dotted var(--divider-color); padding: 14px; }

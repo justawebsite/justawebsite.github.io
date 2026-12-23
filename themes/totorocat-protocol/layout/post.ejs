@@ -31,5 +31,6 @@
   </div>
 </nav>
 
-<!-- 评论区挂载点：可在此处引入 Waline / Twikoo / Giscus -->
-<div class="comments-box" id="comments"></div>
+<% if (page.comments !== false) { %>
+  <%- partial('_partial/giscus') %>
+<% } %>

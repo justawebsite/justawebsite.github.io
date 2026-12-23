@@ -2,7 +2,8 @@
 site_name: TotoroCat Protocol
 slogan: 面向猫科动物的可靠传输节点
 era_tag: "EST. 2006 // TCP/CAT"
-status_text: "正在折腾 Hexo 复古主题模板 · 窗外多云"
+status_weather: true
+status_text: "信号稳定 · 欢迎来访"
 
 # 顶部滚动公告（留空则隐藏）
 marquee: "★ 欢迎接入 TotoroCat Protocol（面向猫科动物的可靠传输节点）！右上角可切换「月之亮面 / 月之暗面」模式 · 鼠标悬停可暂停滚动 · 欢迎去留言板踩一踩~ ★"
@@ -39,7 +40,7 @@ busuanzi:
 
 # 网环（Webring）配置
 webring:
-  enable: true
+  enable: false
   title: "✦ 中文复古小站网环 ✦"
   prev_url: "#"
   random_url: "#"
@@ -61,20 +62,6 @@ buttons_88x31:
     accent: "#ff66c4"
     url: "https://neocities.org/"
     title: "致敬 Neocities 独立网"
-  - label: "NO AI"
-    sub: "SLOP"
-    bg: "#222222"
-    fg: "#7fff00"
-    accent: "#ff4444"
-    url: "/"
-    title: "纯手工打理的个人小站"
-  - label: "CRT 1024"
-    sub: "×768 OK"
-    bg: "#005f5f"
-    fg: "#ffffff"
-    accent: "#99ffff"
-    url: "/"
-    title: "怀念 1024×768 纯平显示器"
   - label: "RSS"
     sub: "SUBSCRIBE"
     bg: "#d94e00"
@@ -88,7 +75,23 @@ buttons_88x31:
     fg: "#e0e7ff"
     accent: "#a78bfa"
     url: "/links/"
-    title: "中文复古小站网环成员"
+    title: "友情链接与像素按钮"
+
+# Giscus 评论系统（基于 GitHub Discussions，支持 GitHub 账号登录评论）
+giscus:
+  enable: true
+  repo: "justawebsite/justawebsite.github.io"
+  repo_id: "MDEwOlJlcG9zaXRvcnk0MDMyNTgzNTA="
+  category: "Announcements"
+  category_id: "DIC_kwDOGAk77s4DOLaB"
+  mapping: "pathname"
+  strict: "0"
+  reactions_enabled: "1"
+  emit_metadata: "0"
+  input_position: "top"
+  theme_light: "light"
+  theme_dark: "dark_dimmed"
+  lang: "zh-CN"
 
 # 页脚版权起始年份
 since: 2006
